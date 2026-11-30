@@ -1,34 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      max-width: 650px;
-      margin: 60px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Autonomy in the Age of AI – CHI 2027 Workshop</title>
+<meta name="description" content="An Interdisciplinary Perspective on Human Autonomy in the Age of AI – a workshop at CHI 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #5b6168;
+    --accent: #2f5d62;
+    --accent-soft: #e6efee;
+    --border: #e3e0d8;
+    --maxw: 820px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181b;
+      --surface: #1c2024;
+      --text: #e6e6e3;
+      --muted: #a3a8ad;
+      --accent: #8cc3c7;
+      --accent-soft: #23302f;
+      --border: #2d3237;
     }
-    h1 { margin-bottom: 0.2em; }
-    .subtitle { color: #555; margin-top: 0; }
-    a { color: #0969da; }
-  </style>
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  nav ul {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 16px;
+    list-style: none; display: flex; gap: 20px; overflow-x: auto;
+  }
+  nav a {
+    display: block; padding: 14px 0; white-space: nowrap;
+    color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* Header */
+  header {
+    max-width: var(--maxw); margin: 0 auto; padding: 64px 16px 40px;
+  }
+  .venue {
+    display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 10px; border-radius: 4px;
+  }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: clamp(30px, 5vw, 44px); line-height: 1.2; margin: 18px 0 12px;
+  }
+  .meta { color: var(--muted); margin: 0; }
+
+  /* Sections */
+  main { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 64px; }
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
+    font-size: 26px; margin: 0 0 16px;
+  }
+  h3 { font-size: 17px; margin: 24px 0 6px; }
+  p { margin: 0 0 14px; }
+
+  .callout {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: 6px;
+    padding: 16px 20px; margin: 20px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  ol.questions { padding-left: 22px; }
+  ol.questions li { margin-bottom: 10px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; }
+  td:first-child { white-space: nowrap; width: 1%; padding-right: 20px; }
+  tr.session td {
+    background: var(--accent-soft); font-weight: 600; color: var(--accent);
+  }
+
+  /* Organizers */
+  .organizers {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px; list-style: none; padding: 0; margin: 0;
+  }
+  .organizers li {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px 16px;
+  }
+  .organizers .name { font-weight: 600; display: block; }
+  .organizers .aff { color: var(--muted); font-size: 15px; }
+
+  footer {
+    max-width: var(--maxw); margin: 0 auto; padding: 24px 16px 48px;
+    color: var(--muted); font-size: 14px; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    header { padding-top: 40px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
 </head>
 <body>
-  <h1>Hello, I'm [Your Name]</h1>
-  <p class="subtitle">Welcome to my corner of the internet.</p>
 
-  <h2>About Me</h2>
-  <p>Write a short paragraph here about who you are, what you do, or what this page is for.</p>
-
-  <h2>Links</h2>
+<nav aria-label="Main">
   <ul>
-    <li><a href="https://github.com/yourusername">My GitHub</a></li>
-    <li><a href="mailto:you@example.com">Email Me</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#call">Call for Participation</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#organizers">Organizers</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
+</nav>
+
+<header>
+  <span class="venue">CHI 2027 Workshop</span>
+  <h1>An Interdisciplinary Perspective on Human Autonomy in the Age of AI</h1>
+  <p class="meta">[Date] · [Room] · [City], in person</p>
+</header>
+
+<main>
+
+  <section id="about">
+    <h2>About the Workshop</h2>
+    <p>AI – from chatbots to agentic systems – is changing how people collaborate with computers, and research has demonstrated its effects on memory, critical thinking, and creativity. Yet a highly relevant but insufficiently operationalized question is how people experience this process: whether their goals, choices, and actions still feel, and remain, their own.</p>
+    <p>In HCI, autonomy often functions as a vague umbrella construct, operationalized mainly on the interface level through control, choice, or override. Meanwhile, AI may gradually and invisibly reshape whether our actions remain aligned with our goals and values. The sense of autonomy and autonomy itself can therefore drift apart.</p>
+    <p>This workshop brings together conceptual insights from philosophy, measurement methods from psychology, and interaction design mechanisms from HCI to work towards a common basis for studying autonomy in human-AI interaction (HAI).</p>
+  </section>
+
+  <section id="themes">
+    <h2>Guiding Questions</h2>
+    <ol class="questions">
+      <li><strong>Conceptualization.</strong> What dimensions of human autonomy matter in different forms of HAI?</li>
+      <li><strong>Design mechanisms.</strong> Through which interaction mechanisms can HAI systems support or undermine different dimensions of autonomy, and what tensions arise between autonomy and other design goals?</li>
+      <li><strong>Evaluation.</strong> What constitutes meaningful evidence that an HAI system supports or undermines human autonomy, and how can it be assessed – both at a given moment and over time?</li>
+    </ol>
+  </section>
+
+  <section id="call">
+    <h2>Call for Participation</h2>
+    <p>We invite researchers and practitioners from HCI, psychology, philosophy, design, ethics, and related fields to submit a <strong>pictorial of up to three pages</strong> (e.g., sketch, diagram, or infographic) reflecting on how AI has affected their own experience of autonomy, viewed through the lens of their discipline.</p>
+    <p>We deliberately use a visual and reflective format. It leaves room for ambiguity, tensions, and personal interpretation that may be difficult to capture in a conventional paper. Your pictorial should highlight a concrete situation, observation, or question rather than provide a polished argument.</p>
+
+    <h3>Submission</h3>
+    <p>Submit your pictorial as a PDF via <a href="[EasyChair link]">EasyChair</a>. Submissions will be reviewed by a program committee composed of the organizers and selected researchers from their domains.</p>
+
+    <h3>Attendance</h3>
+    <p>The workshop takes place fully on site at CHI 2027. At least one author of each accepted submission must attend in person. We expect 20–30 participants. CHI attendees without a submission are welcome to join.</p>
+
+    <h3>Publication</h3>
+    <p>Accepted pictorials will be published on this website. The outcomes of the workshop will be compiled into a synthesis report, published on <a href="https://zenodo.org/">Zenodo</a>.</p>
+
+    <div class="callout">
+      <p><strong>Submission deadline:</strong> February 11, 2027 (AoE) · <a href="[EasyChair link]">Submit via EasyChair</a></p>
+    </div>
+  </section>
+
+  <section id="dates">
+    <h2>Important Dates</h2>
+    <table>
+      <tbody>
+        <tr><td>February 11, 2027</td><td>Pictorial submission deadline (AoE)</td></tr>
+        <tr><td>[Date]</td><td>Notification of acceptance</td></tr>
+        <tr><td>[Date]</td><td>Final version of pictorials</td></tr>
+        <tr><td>[Date]</td><td>Workshop at CHI 2027, [City]</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="program">
+    <h2>Program</h2>
+    <p>Participants work in groups of four to five, each built around one facet of autonomy identified across the submitted pictorials (e.g., capacity, self-respect, volition, competence, agency, authenticity, oversight, responsibility &amp; ownership). All pictorials are printed and displayed as a mini-poster exhibition.</p>
+    <p>In the first session, groups examine their pictorials, discuss how their disciplines describe the facet at stake, and trace how a shared issue could develop over time – identifying the point at which a gradual loss of autonomy becomes problematic. In the second session, groups storyboard the issue as a sequence of handoffs between human and AI, turn critical moments into “How might we…?” questions, and develop design responses.</p>
+
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Activity</th></tr>
+      </thead>
+      <tbody>
+        <tr class="session"><td colspan="2">Session 1: Understanding autonomy and its risks</td></tr>
+        <tr><td>15 min</td><td>Welcome, mini-poster exhibition, introductions in groups</td></tr>
+        <tr><td>30 min</td><td>Examining pictorials and discussing the facets across disciplines</td></tr>
+        <tr><td>45 min</td><td>Identifying a shared issue and tracing it over time</td></tr>
+        <tr class="session"><td colspan="2">Session 2: Designing for autonomy</td></tr>
+        <tr><td>30 min</td><td>Storyboarding handoffs between human and AI</td></tr>
+        <tr><td>40 min</td><td>“How might we…?” questions and design responses</td></tr>
+        <tr><td>20 min</td><td>Sharing results and joint discussion</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="organizers">
+    <h2>Organizers</h2>
+    <ul class="organizers">
+      <li><a class="name" href="https://it-u.at/en/persons/students/dinara-talypova/">Dinara Talypova</a><span class="aff">IT:U Austria</span></li>
+      <li><a class="name" href="https://informatics.tuwien.ac.at/people/florian-michahelles">Florian Michahelles</a><span class="aff">TU Wien, Austria</span></li>
+      <li><a class="name" href="https://human-ai-interaction.com/">Robin Welsch</a><span class="aff">Aalto University, Finland</span></li>
+      <li><a class="name" href="https://it-u.at/en/persons/students/helena-anna-frijns/">Helena Anna Frijns</a><span class="aff">IT:U Austria</span></li>
+      <li><span class="name">Sonja Rattay</span><span class="aff">IT:U Austria</span></li>
+      <li><a class="name" href="https://research.vu.nl/en/persons/chiara-natali/">Chiara Natali</a><span class="aff">Vrije Universiteit Amsterdam, The Netherlands</span></li>
+      <li><a class="name" href="https://nielsvanberkel.com/">Niels van Berkel</a><span class="aff">Aalborg University, Denmark</span></li>
+      <li><a class="name" href="https://it-u.at/en/persons/students/ambika-shahu/">Ambika Shahu</a><span class="aff">IT:U Austria</span></li>
+      <li><a class="name" href="https://bastian-pfleging.eu/">Bastian Pfleging</a><span class="aff">TU Bergakademie Freiberg, Germany</span></li>
+      <li><a class="name" href="https://it-u.at/en/research/professors/philipp-wintersberger/">Philipp Wintersberger</a><span class="aff">IT:U Austria</span></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>For questions about the workshop, please contact <a href="mailto:dinara.talypova@it-u.at">Dinara Talypova</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  Workshop at the ACM CHI Conference on Human Factors in Computing Systems (CHI 2027).
+</footer>
+
 </body>
 </html>
