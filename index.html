@@ -110,7 +110,18 @@
   }
   .organizers li {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 6px; padding: 14px 16px;
+    border-radius: 6px; padding: 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .organizers .photo {
+    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+    object-fit: cover; background: var(--accent-soft);
+  }
+  .organizers .initials {
+    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 600; font-size: 20px;
   }
   .organizers .name { font-weight: 600; display: block; }
   .organizers .aff { color: var(--muted); font-size: 15px; }
@@ -221,16 +232,46 @@
   <section id="organizers">
     <h2>Organizers</h2>
     <ul class="organizers">
-      <li><a class="name" href="https://it-u.at/en/persons/students/dinara-talypova/">Dinara Talypova</a><span class="aff">IT:U Austria</span></li>
-      <li><a class="name" href="https://informatics.tuwien.ac.at/people/florian-michahelles">Florian Michahelles</a><span class="aff">TU Wien, Austria</span></li>
-      <li><a class="name" href="https://human-ai-interaction.com/">Robin Welsch</a><span class="aff">Aalto University, Finland</span></li>
-      <li><a class="name" href="https://it-u.at/en/persons/students/helena-anna-frijns/">Helena Anna Frijns</a><span class="aff">IT:U Austria</span></li>
-      <li><span class="name">Sonja Rattay</span><span class="aff">IT:U Austria</span></li>
-      <li><a class="name" href="https://research.vu.nl/en/persons/chiara-natali/">Chiara Natali</a><span class="aff">Vrije Universiteit Amsterdam, The Netherlands</span></li>
-      <li><a class="name" href="https://nielsvanberkel.com/">Niels van Berkel</a><span class="aff">Aalborg University, Denmark</span></li>
-      <li><a class="name" href="https://it-u.at/en/persons/students/ambika-shahu/">Ambika Shahu</a><span class="aff">IT:U Austria</span></li>
-      <li><a class="name" href="https://bastian-pfleging.eu/">Bastian Pfleging</a><span class="aff">TU Bergakademie Freiberg, Germany</span></li>
-      <li><a class="name" href="https://it-u.at/en/research/professors/philipp-wintersberger/">Philipp Wintersberger</a><span class="aff">IT:U Austria</span></li>
+      <li>
+        <img class="photo" src="img/talypova.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>DT</span>'">
+        <div><a class="name" href="https://it-u.at/en/persons/students/dinara-talypova/">Dinara Talypova</a><span class="aff">IT:U Austria</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/michahelles.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>FM</span>'">
+        <div><a class="name" href="https://informatics.tuwien.ac.at/people/florian-michahelles">Florian Michahelles</a><span class="aff">TU Wien, Austria</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/welsch.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>RW</span>'">
+        <div><a class="name" href="https://human-ai-interaction.com/">Robin Welsch</a><span class="aff">Aalto University, Finland</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/frijns.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>HF</span>'">
+        <div><a class="name" href="https://it-u.at/en/persons/students/helena-anna-frijns/">Helena Anna Frijns</a><span class="aff">IT:U Austria</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/rattay.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>SR</span>'">
+        <div><span class="name">Sonja Rattay</span><span class="aff">IT:U Austria</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/natali.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>CN</span>'">
+        <div><a class="name" href="https://research.vu.nl/en/persons/chiara-natali/">Chiara Natali</a><span class="aff">Vrije Universiteit Amsterdam, The Netherlands</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/vanberkel.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>NB</span>'">
+        <div><a class="name" href="https://nielsvanberkel.com/">Niels van Berkel</a><span class="aff">Aalborg University, Denmark</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/shahu.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>AS</span>'">
+        <div><a class="name" href="https://it-u.at/en/persons/students/ambika-shahu/">Ambika Shahu</a><span class="aff">IT:U Austria</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/pfleging.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>BP</span>'">
+        <div><a class="name" href="https://bastian-pfleging.eu/">Bastian Pfleging</a><span class="aff">TU Bergakademie Freiberg, Germany</span></div>
+      </li>
+      <li>
+        <img class="photo" src="img/wintersberger.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>PW</span>'">
+        <div><a class="name" href="https://it-u.at/en/research/professors/philipp-wintersberger/">Philipp Wintersberger</a><span class="aff">IT:U Austria</span></div>
+      </li>
     </ul>
   </section>
 
