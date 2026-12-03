@@ -126,6 +126,10 @@
   .organizers .name { font-weight: 600; display: block; }
   .organizers .aff { color: var(--muted); font-size: 15px; }
 
+  ul.reading { padding-left: 20px; }
+  ul.reading li { margin-bottom: 10px; font-size: 16px; }
+  .note { color: var(--muted); font-size: 15px; }
+
   footer {
     max-width: var(--maxw); margin: 0 auto; padding: 24px 16px 48px;
     color: var(--muted); font-size: 14px; border-top: 1px solid var(--border);
@@ -147,6 +151,7 @@
     <li><a href="#call">Call for Participation</a></li>
     <li><a href="#dates">Dates</a></li>
     <li><a href="#program">Program</a></li>
+    <li><a href="#reading">Reading</a></li>
     <li><a href="#organizers">Organizers</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -162,36 +167,45 @@
 
   <section id="about">
     <h2>About the Workshop</h2>
-    <p>AI – from chatbots to agentic systems – is changing how people collaborate with computers, and research has demonstrated its effects on memory, critical thinking, and creativity. Yet a highly relevant but insufficiently operationalized question is how people experience this process: whether their goals, choices, and actions still feel, and remain, their own.</p>
-    <p>In HCI, autonomy often functions as a vague umbrella construct, operationalized mainly on the interface level through control, choice, or override. Meanwhile, AI may gradually and invisibly reshape whether our actions remain aligned with our goals and values. The sense of autonomy and autonomy itself can therefore drift apart.</p>
-    <p>This workshop brings together conceptual insights from philosophy, measurement methods from psychology, and interaction design mechanisms from HCI to work towards a common basis for studying autonomy in human-AI interaction (HAI).</p>
+    <p>AI – from chatbots to agentic systems – is changing how people collaborate with computers, and research has demonstrated its effects on memory, critical thinking, and creativity. Yet a highly relevant but insufficiently operationalized question is how people experience this process: whether their actions still feel, and remain, their own. Arguably, human autonomy could become the next key element in human-AI interaction (HAI).</p>
+    <p>In HCI, autonomy often functions as a vague umbrella construct, operationalized mainly through interface-level control, choice, or override. Meanwhile, AI may gradually and invisibly reshape whether our actions remain aligned with our goals and values.</p>
+    <p>This workshop brings together philosophy, psychology, and HCI around three points: conceptualization, design mechanisms, and evaluation. Starting from participants' pictorials, groups map the dimensions of autonomy at stake (e.g., volition, competence, authenticity, or responsibility), storyboard human-AI handoffs, develop design responses, and define how to evaluate them, working towards a common basis for studying autonomy in HAI.</p>
   </section>
 
   <section id="themes">
     <h2>Guiding Questions</h2>
     <ol class="questions">
       <li><strong>Conceptualization.</strong> What dimensions of human autonomy matter in different forms of HAI?</li>
-      <li><strong>Design mechanisms.</strong> Through which interaction mechanisms can HAI systems support or undermine different dimensions of autonomy, and what tensions arise between autonomy and other design goals?</li>
-      <li><strong>Evaluation.</strong> What constitutes meaningful evidence that an HAI system supports or undermines human autonomy, and how can it be assessed – both at a given moment and over time?</li>
+      <li><strong>Design mechanisms.</strong> Through which interaction mechanisms can HAI systems support different dimensions of autonomy, and what tensions may arise between autonomy and other design goals?</li>
+      <li><strong>Evaluation.</strong> What constitutes meaningful evidence that an HAI system supports or undermines human autonomy, and how can it be assessed – both immediately and over time?</li>
     </ol>
   </section>
 
   <section id="call">
     <h2>Call for Participation</h2>
     <p>We invite researchers and practitioners from HCI, psychology, philosophy, design, ethics, and related fields to submit a <strong>pictorial of up to three pages</strong> (e.g., sketch, diagram, or infographic) reflecting on how AI has affected their own experience of autonomy, viewed through the lens of their discipline.</p>
-    <p>We deliberately use a visual and reflective format. It leaves room for ambiguity, tensions, and personal interpretation that may be difficult to capture in a conventional paper. Your pictorial should highlight a concrete situation, observation, or question rather than provide a polished argument.</p>
+    <p>We deliberately use a visual and reflective format. It leaves room for ambiguity, tensions, and personal interpretation that may be difficult to capture in a conventional paper. Your pictorial should highlight a concrete situation, observation, or question rather than provide a polished argument. Short but focused and well-considered contributions are preferred over long ones.</p>
 
-    <h3>Submission</h3>
-    <p>Submit your pictorial as a PDF via <a href="[EasyChair link]">EasyChair</a>. Submissions will be reviewed by a program committee composed of the organizers and selected researchers from their domains.</p>
+    <h3>Guiding questions for your pictorial</h3>
+    <ul>
+      <li>How do you understand your autonomy in interaction with AI?</li>
+      <li>In which situation did an AI system support or limit your possibilities for action?</li>
+      <li>How do you personally deal with this – which strategies, workarounds, or habits have you developed?</li>
+      <li>How could the system be designed otherwise?</li>
+    </ul>
+    <p>Rather than restating established design mechanisms, we encourage you to share personal approaches and unconventional ideas – these are the starting point for the design work in the workshop.</p>
+
+    <h3>Submission &amp; review</h3>
+    <p>Send your pictorial as a PDF to <a href="mailto:[address]">[address]</a>. Each submission is reviewed by two members of a program committee composed of the organizers and selected researchers from their domains. Selection criteria include personal engagement with the topic, depth, originality, and whether the submission brings a new perspective to the workshop. Upon acceptance, authors condense their pictorial into a poster-like format for the workshop.</p>
 
     <h3>Attendance</h3>
     <p>The workshop takes place fully on site at CHI 2027. At least one author of each accepted submission must attend in person. We expect 20–30 participants. CHI attendees without a submission are welcome to join.</p>
 
     <h3>Publication</h3>
-    <p>Accepted pictorials will be published on this website. The outcomes of the workshop will be compiled into a synthesis report, published on <a href="https://zenodo.org/">Zenodo</a>.</p>
+    <p>Accepted pictorials and a synthesis report of the workshop outcomes will be published on this website.</p>
 
     <div class="callout">
-      <p><strong>Submission deadline:</strong> February 11, 2027 (AoE) · <a href="[EasyChair link]">Submit via EasyChair</a></p>
+      <p><strong>Submission deadline:</strong> February 11, 2027 (AoE) · <a href="mailto:[address]">Submit by email</a></p>
     </div>
   </section>
 
@@ -209,24 +223,37 @@
 
   <section id="program">
     <h2>Program</h2>
-    <p>Participants work in groups of four to five, each built around one facet of autonomy identified across the submitted pictorials (e.g., capacity, self-respect, volition, competence, agency, authenticity, oversight, responsibility &amp; ownership). All pictorials are printed and displayed as a mini-poster exhibition.</p>
-    <p>In the first session, groups examine their pictorials, discuss how their disciplines describe the facet at stake, and trace how a shared issue could develop over time – identifying the point at which a gradual loss of autonomy becomes problematic. In the second session, groups storyboard the issue as a sequence of handoffs between human and AI, turn critical moments into “How might we…?” questions, and develop design responses.</p>
+    <p>The workshop follows the three guiding questions. Participants work in groups, each built around one facet of autonomy identified across the submitted pictorials (e.g., capacity, self-respect, volition, competence, agency, authenticity, oversight, responsibility &amp; ownership). All pictorials are displayed as a mini-poster exhibition.</p>
+    <p>In the first session, each group uses its pictorials to discuss which dimensions of autonomy matter in their cases and how their disciplines describe them, and selects one shared issue. In the second session, groups storyboard this issue as a sequence of handoffs between human and AI, turn critical moments into “How might we…?” questions, and develop design responses. For each response, they then define what evidence would show that it supports autonomy – both immediately and over time.</p>
 
     <table>
       <thead>
         <tr><th>Time</th><th>Activity</th></tr>
       </thead>
       <tbody>
-        <tr class="session"><td colspan="2">Session 1: Understanding autonomy and its risks</td></tr>
-        <tr><td>15 min</td><td>Welcome, mini-poster exhibition, introductions in groups</td></tr>
-        <tr><td>30 min</td><td>Examining pictorials and discussing the facets across disciplines</td></tr>
-        <tr><td>45 min</td><td>Identifying a shared issue and tracing it over time</td></tr>
-        <tr class="session"><td colspan="2">Session 2: Designing for autonomy</td></tr>
-        <tr><td>30 min</td><td>Storyboarding handoffs between human and AI</td></tr>
-        <tr><td>40 min</td><td>“How might we…?” questions and design responses</td></tr>
-        <tr><td>20 min</td><td>Sharing results and joint discussion</td></tr>
+        <tr class="session"><td colspan="2">Session 1: Conceptualizing autonomy</td></tr>
+        <tr><td>10 min</td><td>Welcome, agenda, introduction of organizers</td></tr>
+        <tr><td>30 min</td><td>Mini-poster exhibition, participants introduce their pictorials</td></tr>
+        <tr><td>50 min</td><td>Mapping dimensions of autonomy, selecting a shared issue (Q1)</td></tr>
+        <tr class="session"><td colspan="2">Session 2: Designing and evaluating for autonomy</td></tr>
+        <tr><td>35 min</td><td>Storyboarding handoffs, “How might we…?” questions, design responses (Q2)</td></tr>
+        <tr><td>25 min</td><td>Defining evidence for each design response (Q3)</td></tr>
+        <tr><td>30 min</td><td>Sharing results and joint discussion</td></tr>
       </tbody>
     </table>
+    <p class="note">The exact format of the activities will be adapted to the number and content of accepted submissions.</p>
+  </section>
+
+  <section id="reading">
+    <h2>Background Reading</h2>
+    <p>No prior reading is required. For those who would like some context, these papers offer different entry points into autonomy in human-AI interaction:</p>
+    <ul class="reading">
+      <li>Dan Bennett, Oussama Metatla, Anne Roudaut, and Elisa D. Mekler. 2023. How Does HCI Understand Human Agency and Autonomy? <em>CHI '23</em>. <a href="https://doi.org/10.1145/3544548.3580651">doi:10.1145/3544548.3580651</a></li>
+      <li>Carina Prunkl. 2022. Human Autonomy in the Age of Artificial Intelligence. <em>Nature Machine Intelligence</em> 4, 99–101. <a href="https://doi.org/10.1038/s42256-022-00449-9">doi:10.1038/s42256-022-00449-9</a></li>
+      <li>Richard M. Ryan and Edward L. Deci. 2000. Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being. <em>American Psychologist</em> 55, 1, 68–78. <a href="https://doi.org/10.1037/0003-066X.55.1.68">doi:10.1037/0003-066X.55.1.68</a></li>
+      <li>Dinara Talypova, Ana Vesic, Ambika Shahu, Helena Anna Frijns, and Philipp Wintersberger. 2026. Decomposing Autonomy: Explaining AI Technology Acceptance Through a Liberty-Based Framework. <em>CHI '26</em>. <a href="https://doi.org/10.1145/3772318.3791789">doi:10.1145/3772318.3791789</a></li>
+      <li>Dinara Talypova, Ambika Shahu, and Philipp Wintersberger. 2026. Autonomy beyond Control: Theory-based Control Allocation for Vehicle Interface Design. <em>AutomotiveUI '26</em>. <a href="https://doi.org/10.1145/3828157.3828784">doi:10.1145/3828157.3828784</a></li>
+    </ul>
   </section>
 
   <section id="organizers">
@@ -234,7 +261,7 @@
     <ul class="organizers">
       <li>
         <img class="photo" src="img/dinara.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>DT</span>'">
-        <div><a class="name" href="https://dinara.at/">Dinara Talypova</a><span class="aff">IT:U Austria</span></div>
+        <div><a class="name" href="https://www.dinara.at">Dinara Talypova</a><span class="aff">IT:U Austria</span></div>
       </li>
       <li>
         <img class="photo" src="img/michahelles.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>FM</span>'">
