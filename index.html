@@ -78,7 +78,6 @@
     display: block; width: 100%; height: auto;
     border: 1px solid var(--border); border-radius: 8px;
   }
-  
 
   /* Sections */
   main { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 64px; }
@@ -111,26 +110,32 @@
 
   /* Organizers */
   .organizers {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 14px; list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px; list-style: none; padding: 0; margin: 0;
   }
   .organizers li {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 6px; padding: 16px;
-    display: flex; align-items: center; gap: 14px;
+    border-radius: 8px; padding: 18px;
+    display: flex; align-items: flex-start; gap: 16px;
   }
-  .organizers .photo {
-    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
-    object-fit: cover; background: var(--accent-soft);
+  .organizers .photo, .organizers .initials {
+    flex: 0 0 76px; width: 76px; height: 76px; border-radius: 50%;
   }
+  .organizers .photo { object-fit: cover; background: var(--accent-soft); }
   .organizers .initials {
-    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     background: var(--accent-soft); color: var(--accent);
-    font-weight: 600; font-size: 20px;
+    font-weight: 600; font-size: 22px;
   }
-  .organizers .name { font-weight: 600; display: block; }
-  .organizers .aff { color: var(--muted); font-size: 15px; }
+  .organizers .name { font-weight: 600; font-size: 17px; display: block; line-height: 1.3; }
+  .organizers a.name, .organizers span.name { text-decoration: none; color: var(--accent); }
+  .organizers a.name:hover { text-decoration: underline; }
+  .organizers .role { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; margin: 3px 0 8px; }
+  .organizers .bio { margin: 0; font-size: 15px; line-height: 1.55; }
+  @media (max-width: 520px) {
+    .organizers { grid-template-columns: 1fr; }
+    .organizers .photo, .organizers .initials { flex-basis: 60px; width: 60px; height: 60px; font-size: 18px; }
+  }
 
   ul.reading { padding-left: 20px; }
   ul.reading li { margin-bottom: 12px; font-size: 16px; }
@@ -167,13 +172,12 @@
 
 <header>
   <figure class="cover">
-    <img src="img/cover.png" width="1800" height="600" alt="A colored-pencil drawing in a child's style: a girl flies a kite that a robot helps launch, a boy draws at an easel while a robot offers him colored pencils, and a child reads in the grass while a robot holds a parasol over them.">
+    <img src="img/cover.jpg" width="1800" height="600" alt="A colored-pencil drawing in a child's style: a girl flies a kite that a robot helps launch, a boy draws at an easel while a robot offers him colored pencils, and a child reads in the grass while a robot holds a parasol over them.">
   </figure>
   <span class="venue">CHI 2027 Workshop</span>
   <h1>An Interdisciplinary Perspective on Human Autonomy in the Age of AI</h1>
   <p class="meta">May 2027 (date TBA) · Pittsburgh, USA · in person</p>
 </header>
-
 
 <main>
 
@@ -283,6 +287,93 @@
         <span class="why">Shows that AI improves task performance but leaves people worse at judging how well they performed.</span></li>
       <li>Jingshu Li, Yitian Yang, Q. Vera Liao, Junti Zhang, and Yi-Chieh Lee. 2025. As Confidence Aligns: Understanding the Effect of AI Confidence on Human Self-confidence in Human-AI Decision Making. <em>CHI '25</em>. <a href="https://doi.org/10.1145/3706598.3713336">doi:10.1145/3706598.3713336</a>
         <span class="why">Shows that people's self-confidence aligns with the confidence an AI displays – and that this alignment persists after the AI is no longer involved.</span></li>
+    </ul>
+  </section>
+
+  <section id="organizers">
+    <h2>Organizers</h2>
+    <p>The organizing team brings together researchers from human-AI interaction, psychology, mobility and autonomous driving, ubiquitous computing, AI ethics and design, and human-robot interaction.</p>
+    <ul class="organizers">
+      <li>
+        <img class="photo" src="img/dinara.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>DT</span>'">
+        <div>
+          <a class="name" href="https://www.dinara.at">Dinara Talypova</a>
+          <span class="role">PhD Candidate, Intelligent User Interfaces Group, IT:U Austria</span>
+          <p class="bio">Dinara studies how different components of human autonomy shape the acceptance and experience of AI. Lead author of the CHI 2026 paper <a href="https://doi.org/10.1145/3772318.3791789"><em>Decomposing Autonomy</em></a>, which breaks autonomy down into liberty-based components and tests their effects empirically.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/michahelles.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>FM</span>'">
+        <div>
+          <a class="name" href="https://informatics.tuwien.ac.at/people/florian-michahelles">Florian Michahelles</a>
+          <span class="role">Professor of Ubiquitous Computing, TU Wien, Austria</span>
+          <p class="bio">Florian investigates how AI can take over routine tasks while keeping people in control, so they can focus on creativity, critical thinking, and collaboration. Co-organizer of the CHI 2022 SIG on continuous interaction with AI systems.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/welsch.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>RW</span>'">
+        <div>
+          <a class="name" href="https://human-ai-interaction.com/">Robin Welsch</a>
+          <span class="role">Assistant Professor of Engineering Psychology, Aalto University, Finland</span>
+          <p class="bio">Robin studies how expectations, metacognition, and social context shape interaction with AI, with a focus on human agency and augmentation. This includes work on the placebo effect of AI and a systematic review of agency in cognitive augmentation.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/Helena-F.png" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>HF</span>'">
+        <div>
+          <a class="name" href="https://it-u.at/en/persons/students/helena-anna-frijns/">Helena Anna Frijns</a>
+          <span class="role">Postdoctoral Researcher, Intelligent User Interfaces Group, IT:U Austria</span>
+          <p class="bio">Helena's dissertation showed how letting end users adapt robot behavior supports their agency and self-efficacy. Current work develops methods for evaluating how interactive AI systems enable and constrain human agency.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/rattay.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>SR</span>'">
+        <div>
+          <span class="name">Sonja Rattay</span>
+          <span class="role">Postdoctoral Researcher, Human-Computer Interaction Group, IT:U Austria</span>
+          <p class="bio">Sonja explores the moral dimensions of AI development, drawing on design, moral philosophy, and science and technology studies. Recent work (CHI 2025) shows how AI ethics tools can create moral stress for practitioners.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/natali.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>CN</span>'">
+        <div>
+          <a class="name" href="https://research.vu.nl/en/persons/chiara-natali/">Chiara Natali</a>
+          <span class="role">Postdoctoral Researcher, Hybrid Intelligence Centre, Vrije Universiteit Amsterdam, The Netherlands</span>
+          <p class="bio">Chiara studies productive friction in human-AI interaction as a way to preserve human agency. Co-organizer of the <a href="https://sites.google.com/view/frictional-ai/home"><em>Frictional AI</em></a> workshop series (2024–ongoing) and of workshops on human agency and skill (CHIWORK 2026) and distributed agency (AVI 2026).</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/vanberkel.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>NB</span>'">
+        <div>
+          <a class="name" href="https://nielsvanberkel.com/">Niels van Berkel</a>
+          <span class="role">Professor of Human-Computer Interaction, Aalborg University, Denmark</span>
+          <p class="bio">Niels designs interactive systems that support human decision-making and collaboration. Recently awarded a DFF Sapere Aude grant for the project <em>Safeguarding Users' Cognitive Autonomy in HAI</em>, and co-organizer of the CHI 2026 workshop on cognitive biases and trust in AI.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/shahu.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>AS</span>'">
+        <div>
+          <a class="name" href="https://it-u.at/en/persons/students/ambika-shahu/">Ambika Shahu</a>
+          <span class="role">Postdoctoral Researcher, Intelligent User Interfaces Group, IT:U Austria</span>
+          <p class="bio">Ambika investigates how emerging technologies can foster autonomy, competence, and relatedness, with a focus on embodied interaction and human agency. Co-author of recent work on autonomy in AI acceptance (CHI 2026) and vehicle interfaces (AutomotiveUI 2026).</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/pfleging.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>BP</span>'">
+        <div>
+          <a class="name" href="https://bastian-pfleging.eu/">Bastian Pfleging</a>
+          <span class="role">Professor of Ubiquitous Computing &amp; Smart Systems, TU Bergakademie Freiberg, Germany</span>
+          <p class="bio">Bastian studies how the design of automated and autonomous systems shapes human involvement, agency, and decision-making, including shared control between automated vehicles and their users. Co-organizer of several CHI workshops on automated driving.</p>
+        </div>
+      </li>
+      <li>
+        <img class="photo" src="img/wintersberger.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>PW</span>'">
+        <div>
+          <a class="name" href="https://it-u.at/en/research/professors/philipp-wintersberger/">Philipp Wintersberger</a>
+          <span class="role">Professor of Intelligent User Interfaces, IT:U Austria</span>
+          <p class="bio">Philipp designs AI systems that extend human capabilities and builds computational models of human behavior, in contexts such as work and mobility. Co-organizer of the CHI 2022 workshop on human-centered explainable AI (HCXAI) and the CHI 2022 SIG on continuous interaction with AI systems.</p>
+        </div>
+      </li>
     </ul>
   </section>
 
