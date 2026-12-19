@@ -7,145 +7,140 @@
 <meta name="description" content="An Interdisciplinary Perspective on Human Autonomy in the Age of AI – a workshop at CHI 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfaf7;
-    --surface: #ffffff;
-    --text: #1f2328;
-    --muted: #5b6168;
-    --accent: #2f5d62;
-    --accent-soft: #e6efee;
-    --border: #e3e0d8;
+    --blue: #1b3a64;
+    --ink: #eef3f9;
+    --muted: #b9cde6;
+    --amber: #ffc35c;
+    --line: rgba(242,246,251,.28);
+    --panel: rgba(255,255,255,.045);
     --maxw: 820px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15181b;
-      --surface: #1c2024;
-      --text: #e6e6e3;
-      --muted: #a3a8ad;
-      --accent: #8cc3c7;
-      --accent-soft: #23302f;
-      --border: #2d3237;
-    }
+    --hand: "Architects Daughter", cursive;
+    --head: "Barlow Semi Condensed", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
+    margin: 0; color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.7;
+    background-color: var(--blue);
+    background-image: linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px),
+                      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position: -1px -1px;
   }
-  a { color: var(--accent); text-underline-offset: 2px; }
+  a { color: var(--amber); text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
+  strong { color: #fff; }
 
   /* Navigation */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-  nav ul {
-    max-width: var(--maxw); margin: 0 auto; padding: 0 16px;
-    list-style: none; display: flex; gap: 20px; overflow-x: auto;
-  }
-  nav a {
-    display: block; padding: 14px 0; white-space: nowrap;
-    color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;
-  }
-  nav a:hover { color: var(--accent); }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(17,39,70,.94); border-bottom: 1px solid var(--line); }
+  nav ul { max-width: 1040px; margin: 0 auto; padding: 0 16px; list-style: none; display: flex; gap: 22px; overflow-x: auto; }
+  nav a { display: block; padding: 14px 0; white-space: nowrap; color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav a:hover { color: var(--amber); }
 
   /* Header */
-  header {
-    max-width: var(--maxw); margin: 0 auto; padding: 64px 16px 40px;
-  }
-  .venue {
-    display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase; color: var(--accent);
-    background: var(--accent-soft); padding: 4px 10px; border-radius: 4px;
-  }
+  header { padding: 56px 16px 36px; }
+  .hero { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+  .hero-text { flex: 1 1 420px; min-width: 0; }
+  .hero-art { flex: 1 1 380px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .logo-badge { background: #fff; border-radius: 12px; padding: 10px 14px; width: 132px; }
+  .logo-badge img { display: block; width: 100%; height: auto; }
+  .hero-art .sketch { display: block; width: 100%; max-width: 520px; height: auto; }
+  .intro { font-family: var(--head); font-weight: 500; font-size: clamp(20px, 2.6vw, 26px); color: var(--muted); margin: 0; }
   h1 {
-    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
-    font-size: clamp(30px, 5vw, 44px); line-height: 1.2; margin: 18px 0 12px;
+    font-family: var(--head); font-weight: 600; font-size: clamp(42px, 6.6vw, 72px); line-height: 1.03;
+    margin: 10px 0 26px; color: #f4f7fb; line-height: 0;
   }
-  .meta { color: var(--muted); margin: 0; }
+  h1 .chalk-title { display: block; width: 100%; max-width: 600px; height: auto; }
+  .kicker { font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+  .cfp { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--amber); margin: 2px 0 4px; line-height: 1.15; }
+  .deadline { font-size: 18px; margin: 0 0 6px; }
+  .deadline strong { color: var(--amber); }
+  .meta { color: var(--muted); margin: 0; font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn-primary { background: var(--amber); color: #142d4f; }
+  .btn-primary:hover { background: #ffd48a; }
+  .btn-ghost { border: 1.5px solid rgba(242,246,251,.7); color: #f2f6fb; }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+  @media (max-width: 760px) { .hero-art { align-items: center; } .logo-badge { align-self: flex-start; order: -1; } }
+
+  /* Key facts strip */
+  .facts { max-width: 1040px; margin: 0 auto 8px; padding: 0 16px; }
+  .facts dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 1.5px solid rgba(242,246,251,.6); border-radius: 10px; overflow: hidden; background: rgba(17,39,70,.55); }
+  .facts div { padding: 14px 18px; border-left: 1.5px solid var(--line); }
+  .facts div:first-child { border-left: 0; }
+  .facts dt { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: #fff; }
+  .facts dd.hot { color: var(--amber); }
 
   /* Sections */
-  main { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 64px; }
-  section { padding: 36px 0; border-top: 1px solid var(--border); }
-  h2 {
-    font-family: "Source Serif 4", Georgia, serif; font-weight: 600;
-    font-size: 26px; margin: 0 0 16px;
-  }
-  h3 { font-size: 17px; margin: 24px 0 6px; }
+  main { max-width: var(--maxw); margin: 0 auto; padding: 8px 16px 64px; }
+  section { padding: 44px 0 20px; }
+  h2 { font-family: var(--head); font-weight: 600; font-size: 34px; line-height: 1.15; margin: 0 0 22px; color: #fff; }
+  h2::after { content: ""; display: block; width: 150px; height: 14px; margin-top: 6px; background: url(img/chalk-underline.png) left center / contain no-repeat; }
+  h3 { font-family: var(--head); font-weight: 600; font-size: 22px; margin: 28px 0 6px; color: #fff; }
   p { margin: 0 0 14px; }
+  ul { padding-left: 22px; }
+  li::marker { color: var(--amber); }
 
-  .callout {
-    background: var(--surface); border: 1px solid var(--border);
-    border-left: 4px solid var(--accent); border-radius: 6px;
-    padding: 16px 20px; margin: 20px 0;
-  }
-  .callout p:last-child { margin-bottom: 0; }
+  .callout { border: 2px dashed var(--amber); border-radius: 12px; padding: 16px 22px; margin: 26px 0 8px; background: rgba(17,39,70,.55); }
+  .callout p { margin: 0; }
+  .callout a { font-weight: 600; }
+  .callout strong { color: var(--amber); }
 
-  ol.questions { padding-left: 22px; }
-  ol.questions li { margin-bottom: 10px; }
+  /* Guiding questions as numbered cards */
+  ol.questions { list-style: none; counter-reset: q; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  ol.questions li { counter-increment: q; border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px 18px; background: var(--panel); font-size: 16px; line-height: 1.6; }
+  ol.questions li::before { content: counter(q, decimal-leading-zero); display: block; font: 400 34px/1 var(--hand); color: var(--amber); margin-bottom: 8px; }
+  ol.questions strong { display: block; font-family: var(--head); font-size: 21px; font-weight: 600; margin-bottom: 4px; }
 
   /* Tables */
   table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 16px; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; }
-  td:first-child { white-space: nowrap; width: 1%; padding-right: 20px; }
-  tr.session td {
-    background: var(--accent-soft); font-weight: 600; color: var(--accent);
-  }
+  th, td { text-align: left; padding: 12px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; padding-right: 24px; font-weight: 600; color: var(--amber); }
+
+  /* Program timeline */
+  ol.timeline { list-style: none; padding: 0; margin: 10px 0 18px; counter-reset: step; position: relative; }
+  ol.timeline::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; border-left: 2px dashed rgba(242,246,251,.4); }
+  ol.timeline li { position: relative; padding: 9px 0 9px 64px; }
+  ol.timeline li.step { counter-increment: step; }
+  ol.timeline li.step::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 6px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #f2f6fb; background: var(--blue); display: flex; align-items: center; justify-content: center; font: 400 18px var(--hand); color: var(--amber); }
+  ol.timeline li.session { padding-top: 18px; font-family: var(--head); font-weight: 600; font-size: 21px; color: #fff; }
+  ol.timeline li.break { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  ol.timeline li.step { min-height: 56px; display: flex; align-items: center; }
 
   /* Organizers */
-  .organizers {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 16px; list-style: none; padding: 0; margin: 0;
-  }
-  .organizers li {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 8px; padding: 18px;
-    display: flex; align-items: flex-start; gap: 16px;
-  }
-  .organizers .photo, .organizers .initials {
-    flex: 0 0 76px; width: 76px; height: 76px; border-radius: 50%;
-  }
-  .organizers .photo { object-fit: cover; background: var(--accent-soft); }
-  .organizers .initials {
-    display: flex; align-items: center; justify-content: center;
-    background: var(--accent-soft); color: var(--accent);
-    font-weight: 600; font-size: 22px;
-  }
-  .organizers .name { font-weight: 600; font-size: 17px; display: block; line-height: 1.3; }
-  .organizers a.name, .organizers span.name { text-decoration: none; color: var(--accent); }
-  .organizers a.name:hover { text-decoration: underline; }
+  .organizers { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .organizers li { background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 18px; display: flex; align-items: flex-start; gap: 16px; }
+  .organizers .photo, .organizers .initials { flex: 0 0 84px; width: 84px; height: 84px; border-radius: 50%; border: 3px solid #f2f6fb; }
+  .organizers .photo { object-fit: cover; background: #24497a; }
+  .organizers .initials { display: flex; align-items: center; justify-content: center; background: #24497a; color: #fff; font-weight: 600; font-size: 24px; }
+  .organizers .name { font-family: var(--head); font-weight: 600; font-size: 21px; display: block; line-height: 1.25; }
+  .organizers a.name, .organizers span.name { text-decoration: none; color: #fff; }
+  .organizers a.name:hover { color: var(--amber); text-decoration: underline; }
   .organizers .role { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; margin: 3px 0 8px; }
-  .organizers .bio { margin: 0; font-size: 15px; line-height: 1.55; }
+  .organizers .bio { margin: 0; font-size: 15px; line-height: 1.6; }
   @media (max-width: 520px) {
     .organizers { grid-template-columns: 1fr; }
-    .organizers .photo, .organizers .initials { flex-basis: 60px; width: 60px; height: 60px; font-size: 18px; }
+    .organizers .photo, .organizers .initials { flex-basis: 64px; width: 64px; height: 64px; font-size: 19px; }
   }
 
   ul.reading { padding-left: 20px; }
-  ul.reading li { margin-bottom: 12px; font-size: 16px; }
+  ul.reading li { margin-bottom: 14px; font-size: 16px; }
   ul.reading .why { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
-  #reading h3 { margin-top: 20px; }
+  #reading h3 { margin-top: 22px; }
   .note { color: var(--muted); font-size: 15px; }
 
-  footer {
-    max-width: var(--maxw); margin: 0 auto; padding: 24px 16px 48px;
-    color: var(--muted); font-size: 14px; border-top: 1px solid var(--border);
-  }
+  footer { font-size: 14px; background: rgba(12,29,53,.8); border-top: 1px solid var(--line); }
+  footer .inner { max-width: var(--maxw); margin: 0 auto; padding: 28px 16px 40px; color: var(--muted); }
+  footer p { margin: 0 0 10px; }
 
   @media (max-width: 520px) {
     body { font-size: 16px; }
-    header { padding-top: 40px; }
+    header { padding-top: 36px; }
     td:first-child { white-space: normal; }
   }
 </style>
@@ -166,10 +161,34 @@
 </nav>
 
 <header>
-  <span class="venue">CHI 2027 Workshop</span>
-  <h1>An Interdisciplinary Perspective on Human Autonomy in the Age of AI</h1>
-  <p class="meta">May 2027 (date TBA) · Pittsburgh, USA · in person</p>
+  <div class="hero">
+    <div class="hero-text">
+      <p class="intro">An Interdisciplinary Perspective on</p>
+      <h1><img class="chalk-title" src="img/chalk-title.png" width="1399" height="446" alt="Human Autonomy in the Age of AI"></h1>
+      <p class="kicker">CHI 2027 Workshop</p>
+      <p class="cfp">Call for Participation</p>
+      <p class="deadline">Submit a pictorial by <strong>February 11, 2027 (AoE)</strong></p>
+      <p class="meta">May 2027 (date TBA) · Pittsburgh, USA · in person</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://cmt3.research.microsoft.com/IPHAAAI2027">Submit via CMT</a>
+        <a class="btn btn-ghost" href="#call">Read the call</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="logo-badge"><img src="img/chi27-logo.png" alt="CHI 2027" width="512" height="360"></div>
+      <img class="sketch" src="img/hero-sketch.png" width="1248" height="860" alt="A chalk sketch on blueprint paper: a path reaches a fork, where a dashed line marked &quot;recommended for you&quot; points straight ahead while the person's own path loops and reaches a flag; handwritten questions around it ask &quot;whose choice was it?&quot;, &quot;did I decide – or did it?&quot;, &quot;is this still mine?&quot; and &quot;can I still say no?&quot;.">
+    </div>
+  </div>
 </header>
+
+<div class="facts" aria-label="Key dates">
+  <dl>
+    <div><dt>Submission deadline</dt><dd class="hot">February 11, 2027 (AoE)</dd></div>
+    <div><dt>Notification</dt><dd>February 25, 2027</dd></div>
+    <div><dt>Format</dt><dd>Pictorial (PDF)</dd></div>
+    <div><dt>Workshop</dt><dd>CHI 2027 · Pittsburgh</dd></div>
+  </dl>
+</div>
 
 <main>
 
@@ -233,21 +252,17 @@
     <p>The workshop follows the three guiding questions. Participants work in groups, each built around one facet of autonomy identified across the submitted pictorials (e.g., capacity, self-respect, volition, competence, agency, authenticity, oversight, responsibility &amp; ownership). All pictorials are displayed as a mini-poster exhibition.</p>
     <p>In the first session, each group uses its pictorials to discuss which dimensions of autonomy matter in their cases and how their disciplines describe them, and selects one shared issue. In the second session, groups storyboard this issue as a sequence of handoffs between human and AI, turn critical moments into “How might we…?” questions, and develop design responses. For each response, they then define what evidence would show that it supports autonomy – both immediately and over time.</p>
 
-    <table>
-      <thead>
-        <tr><th>Time</th><th>Activity</th></tr>
-      </thead>
-      <tbody>
-        <tr class="session"><td colspan="2">Session 1: Conceptualizing autonomy</td></tr>
-        <tr><td>10 min</td><td>Welcome, agenda, introduction of organizers</td></tr>
-        <tr><td>30 min</td><td>Mini-poster exhibition, participants introduce their pictorials</td></tr>
-        <tr><td>50 min</td><td>Mapping dimensions of autonomy, selecting a shared issue (Q1)</td></tr>
-        <tr class="session"><td colspan="2">Session 2: Designing and evaluating for autonomy</td></tr>
-        <tr><td>35 min</td><td>Storyboarding handoffs, “How might we…?” questions, design responses (Q2)</td></tr>
-        <tr><td>25 min</td><td>Defining evidence for each design response (Q3)</td></tr>
-        <tr><td>30 min</td><td>Sharing results and joint discussion</td></tr>
-      </tbody>
-    </table>
+    <ol class="timeline">
+      <li class="session">Session 1: Conceptualizing autonomy</li>
+      <li class="step">Welcome, agenda, introduction of organizers</li>
+      <li class="step">Mini-poster exhibition, participants introduce their pictorials</li>
+      <li class="step">Mapping dimensions of autonomy, selecting a shared issue (Q1)</li>
+      <li class="break">Break</li>
+      <li class="session">Session 2: Designing and evaluating for autonomy</li>
+      <li class="step">Storyboarding handoffs, “How might we…?” questions, design responses (Q2)</li>
+      <li class="step">Defining evidence for each design response (Q3)</li>
+      <li class="step">Sharing results and joint discussion</li>
+    </ol>
     <p class="note">The exact format of the activities will be adapted to the number and content of accepted submissions.</p>
   </section>
 
@@ -319,7 +334,7 @@
         </div>
       </li>
       <li>
-        <img class="photo" src="img/rattay.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>SR</span>'">
+        <img class="photo" src="img/rattay.jpeg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>SR</span>'">
         <div>
           <span class="name">Sonja Rattay</span>
           <span class="role">Postdoctoral Researcher, Human-Computer Interaction Group, IT:U Austria</span>
@@ -327,7 +342,7 @@
         </div>
       </li>
       <li>
-        <img class="photo" src="img/natali.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>CN</span>'">
+        <img class="photo" src="img/natali.png" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>CN</span>'">
         <div>
           <a class="name" href="https://research.vu.nl/en/persons/chiara-natali/">Chiara Natali</a>
           <span class="role">Postdoctoral Researcher, Hybrid Intelligence Centre, Vrije Universiteit Amsterdam, The Netherlands</span>
@@ -343,7 +358,7 @@
         </div>
       </li>
       <li>
-        <img class="photo" src="img/shahu.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>AS</span>'">
+        <img class="photo" src="img/shahu.jpeg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>AS</span>'">
         <div>
           <a class="name" href="https://it-u.at/en/persons/students/ambika-shahu/">Ambika Shahu</a>
           <span class="role">Postdoctoral Researcher, Intelligent User Interfaces Group, IT:U Austria</span>
@@ -351,7 +366,7 @@
         </div>
       </li>
       <li>
-        <img class="photo" src="img/pfleging.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>BP</span>'">
+        <img class="photo" src="img/pfleging.jpeg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>BP</span>'">
         <div>
           <a class="name" href="https://bastian-pfleging.eu/">Bastian Pfleging</a>
           <span class="role">Professor of Ubiquitous Computing &amp; Smart Systems, TU Bergakademie Freiberg, Germany</span>
@@ -359,7 +374,7 @@
         </div>
       </li>
       <li>
-        <img class="photo" src="img/wintersberger.jpg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>PW</span>'">
+        <img class="photo" src="img/wintersberger.jpeg" alt="" onerror="this.outerHTML='<span class=&quot;initials&quot;>PW</span>'">
         <div>
           <a class="name" href="https://it-u.at/en/research/professors/philipp-wintersberger/">Philipp Wintersberger</a>
           <span class="role">Professor of Intelligent User Interfaces, IT:U Austria</span>
@@ -377,9 +392,10 @@
 </main>
 
 <footer>
+  <div class="inner">
   <p>Workshop at the ACM CHI Conference on Human Factors in Computing Systems (CHI 2027).</p>
   <p>The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.</p>
-
+  </div>
 </footer>
 
 </body>
